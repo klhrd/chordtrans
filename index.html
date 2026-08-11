@@ -1,0 +1,78 @@
+﻿<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>和弦翻譯機 v2.1.2</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" />
+    <link rel="stylesheet" href="./src/css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/vexflow/build/vexflow.js"></script>
+  </head>
+  <body class="p-8">
+    <div class="max-w-xl mx-auto app-card p-6">
+      <h1 class="text-3xl title text-center">
+        🎵 和弦翻譯機<span class="text-indigo-400 font-semibold text-xs ml-2">v2.1.2</span>
+      </h1>
+      <p class="text-center text-gray-500 mb-6">依設計規格解析和弦、顯示組成音、音程、五線譜並支援播放。</p>
+
+      <div class="flex flex-col sm:flex-row gap-3 mb-4">
+        <input
+          type="text"
+          id="chordInput"
+          placeholder="例如: Cmaj7, Am/G, Gm7b5"
+          class="input-field flex-grow p-3 rounded-lg text-lg"
+        />
+        <button id="translateButton" class="btn-primary w-full sm:w-auto px-6 py-3 font-semibold rounded-lg shadow-lg">
+          翻譯和弦
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-3 mb-4">
+        <div class="flex flex-wrap items-center gap-4">
+          <label class="text-sm text-gray-600 flex items-center">
+            <span class="mr-1">速度</span>
+            <input
+              id="bpmInput"
+              type="number"
+              min="40"
+              max="200"
+              value="100"
+              class="input-field w-20 px-2 py-1 rounded-lg"
+            />
+            <span class="ml-1 text-xs text-gray-400">BPM</span>
+          </label>
+          <label class="text-sm text-gray-600 flex items-center">
+            <span class="mr-1">音色</span>
+            <select id="waveformSelect" class="input-field px-2 py-1 rounded-lg">
+              <option value="triangle" selected>三角波</option>
+              <option value="sine">正弦波</option>
+              <option value="square">方波</option>
+              <option value="sawtooth">鋸齒波</option>
+            </select>
+          </label>
+          <label class="text-sm text-gray-600 flex items-center">
+            <input id="metronomeCheckbox" type="checkbox" class="mr-1" />
+            節拍器
+          </label>
+        </div>
+        <div class="flex gap-3">
+          <button id="playButton" class="btn-play flex-1 px-4 py-2 rounded-lg">播放和弦</button>
+          <button id="clearButton" class="btn-clear flex-1 px-4 py-2 rounded-lg">清除</button>
+        </div>
+      </div>
+
+      <div id="resultArea" class="mt-2 p-5 result-area rounded-xl shadow-md">
+        <h2 class="text-xl font-bold text-gray-800 mb-2">分析結果</h2>
+        <div id="summaryOutput" class="text-gray-600 mb-4"></div>
+        <div id="componentsOutput" class="mb-4"></div>
+        <div id="intervalsOutput" class="mb-4"></div>
+        <h2 class="text-xl font-bold text-gray-800 mt-4">五線譜顯示</h2>
+        <div id="staffOutput" class="staff-output p-2 rounded-lg">
+          <div id="staffCanvas"></div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./src/js/main.js"></script>
+  </body>
+</html>

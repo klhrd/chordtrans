@@ -1,0 +1,29 @@
+{
+  "name": "chordtrans",
+  "version": "2.1.2",
+  "description": "和弦翻譯機：解析和弦、顯示組成音、音程、五線譜並支援播放。",
+  "homepage": "https://klhrd.github.io/chordtrans/",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test"
+  },
+  "keywords": [
+    "chord",
+    "music-theory",
+    "vexflow",
+    "github-pages"
+  ],
+  "private": true,
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.9.6"
+  }
+}

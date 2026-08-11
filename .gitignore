@@ -1,0 +1,17 @@
+# 依賴
+node_modules/
+
+# 作業系統
+.DS_Store
+Thumbs.db
+
+# 編輯器
+.vscode/
+.idea/
+
+# 建置產出
+dist/
+.cache/
+
+# 本機設定
+*.local

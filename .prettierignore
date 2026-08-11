@@ -1,0 +1,6 @@
+node_modules/
+src/versions/
+dist/
+*.min.js
+*.min.css
+音程名稱與全音域對照表.md
